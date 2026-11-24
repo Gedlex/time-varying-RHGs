@@ -119,13 +119,12 @@ class ControllerBase(ABC):
 
         try:
             sol = prob.solve()
-        except RuntimeError as e:
-            return None, None, f"Solver encountered an error. {e}", None, None
+        except RuntimeError:
+            status = prob.stats()["return_status"]
+            error_msg = f"Solver did not achieve an optimal solution. Status: {status}"
+            return None, None, error_msg, None, None
 
         stats = sol.stats()
-        if not stats["success"]:
-            error_msg = f"Solver failed with return status: {stats['return_status']}"
-            return None, None, error_msg, None, None
 
         u, x = cast(casadi.MX, self.u), cast(casadi.MX, self.x)
         control = np.reshape(sol.value(u), u.shape)
