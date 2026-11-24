@@ -1,4 +1,3 @@
-from .cempc import CEMPC
-from .empc import EMPC
+from .empc import EMPC, EMPCProblem
 
-__all__ = ["CEMPC", "EMPC"]
+__all__ = ["EMPC", "EMPCProblem"]

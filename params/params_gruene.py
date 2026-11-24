@@ -1,37 +1,28 @@
 import cvxpy
 import numpy as np
 
+from controllers import EMPCProblem
+from systems.system_base import Vector
+
 
 class GrueneParams:
-    name = "EMPC"
+    def __init__(self) -> None:
+        self.num_traj = 10
+        self.num_steps = 50
+        self.x_0 = np.linspace(-2, 2, 10).reshape(-1, 1)
+        self.ctrl = self.Ctrl()
 
-    class ctrl:
-        # Horizon
-        N = 8
+    class Ctrl(EMPCProblem):
+        horizon = 8
 
-        # Define stage cost
-        @staticmethod
-        def stage_cost(x, u, t=None):
+        def stage_cost(self, x: Vector, u: Vector, t: int = 0) -> Vector:
             if isinstance(x, cvxpy.Expression):
                 return cvxpy.quad_form(u, np.atleast_2d(1))
-            else:
-                return u.T @ u
+            return u.T @ u
 
-        # State constraints
-        @staticmethod
-        def h_x(x, t):
-            if (t % 24) < 12:
-                constraint = np.array([[1], [-1]]) @ x - np.array([[2], [2]])
-            else:
-                constraint = np.array([[1], [-1]]) @ x - np.array([[1 / 2], [1 / 2]])
+        def h_x(self, x: Vector, t: int = 0) -> Vector:
+            bound = 2 if (t % 24) < 12 else 1 / 2
+            return np.array([[1], [-1]]) @ x - np.array([[bound], [bound]])
 
-            return constraint
-
-        # Input constraints
-        def h_u(u, t):
+        def h_u(self, u: Vector, t: int = 0) -> Vector:
             return np.array([[1], [-1]]) @ u - np.array([[3], [3]])
-
-    class sim:
-        num_steps = 50
-        num_traj = 10
-        x_0 = np.linspace(-2, 2, 10).reshape(-1, 1)
