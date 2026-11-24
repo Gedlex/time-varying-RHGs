@@ -1,77 +1,91 @@
-'''
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Copyright (C) 2024, Alexander Erdin (aerdin@ethz.ch), ETH Zurich
-%
-% This project is licensed under the MIT License.
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-'''
+from __future__ import annotations
 
 from abc import ABC, abstractmethod
-import numpy as np
+from typing import TYPE_CHECKING
+
+from numpy import ndarray
+
+if TYPE_CHECKING:
+    from casadi import MX
+    from cvxpy import Expression
+
+type Vector = ndarray | Expression | MX
+
 
 class SystemBase(ABC):
-    
-    def __init__(self, params):
-        # Set system dimensions
-        self.n = params.n   # state dimension
-        self.m = params.m   # input dimension
-        
-        # Set time step
-        self.dt = params.dt        
-        
-    def step(self, x, u, t=None, w=None):
-        '''Advance system from state x with input u, adding a noise/disturbance'''
-        x_next = self.f(x, u) if t is None else self.f(x, u, t=t)
+    """Interface for the discrete-time systems used by the controllers.
 
-        # Make sure that x_next is a numpy array
-        if not isinstance(x_next, np.ndarray):
-            x_next = np.array(x_next)
+    States and inputs are numeric arrays in simulation and cvxpy or casadi expressions
+    inside the controllers, so implementations of f and h must support all three.
 
-        # Add noise / disturbance
-        if w is not None:
-            # Make sure that w is a numpy array
-            if not isinstance(w, np.ndarray):
-                w = np.array(w)
+    Attributes:
+        n: State dimension.
+        m: Input dimension.
+        p: Output dimension.
+        dt: Sampling time.
+    """
 
-            # Check shape of w
-            self._check_x_shape(w)
-            x_next += w
+    n: int
+    m: int
+    p: int
+    dt: float
 
-        return x_next
+    def step(self, x: Vector, u: Vector, t: int = 0, w: Vector | None = None) -> Vector:
+        """Advances the system by one time step.
 
-    def get_output(self, x, u, t=None):
-        '''Evaluate output function for state x and input u'''
-        output = self.h(x, u) if t is None else self.h(x, u, t=t)
+        Args:
+            x: Current state.
+            u: Current input.
+            t: Time step.
+            w: Process noise added to the next state, if given.
 
-        # Make sure that output is a numpy array
-        if not isinstance(output, np.ndarray):
-            output = np.array(output)
+        Returns:
+            The next state.
+        """
+        x_next = self.f(x, u, t)
+        return x_next if w is None else x_next + w
 
-        return output
+    def get_output(
+        self, x: Vector, u: Vector, t: int = 0, v: Vector | None = None
+    ) -> Vector:
+        """Evaluates the measured output.
+
+        Args:
+            x: Current state.
+            u: Current input.
+            t: Time step.
+            v: Measurement noise added to the output, if given.
+
+        Returns:
+            The measured output.
+        """
+        y = self.h(x, u, t)
+        return y if v is None else y + v
 
     @abstractmethod
-    def f(self, x, u, *args, **kwargs):
-        '''Nominal system update function to be implemented by the inherited class'''
-        raise NotImplementedError
+    def f(self, x: Vector, u: Vector, t: int = 0) -> Vector:
+        """Computes the nominal next state.
+
+        Args:
+            x: Current state.
+            u: Current input.
+            t: Time step.
+
+        Returns:
+            The next state without process noise.
+        """
+        ...
 
     @abstractmethod
-    def h(self, x, u, *args, **kwargs):
-        '''Nominal system output function to be implemented by the inherited class'''
-        raise NotImplementedError
+    def h(self, x: Vector, u: Vector, t: int = 0) -> Vector:
+        """Computes the nominal output.
 
-    def _check_x_shape(self, x):
-        '''
-        Verifies the shape of x
-        Usable if x is a float or an array type which defines a shape property (e.g. numpy and casadi arrays)
-        '''
-        if hasattr(x, 'shape') and self.n > 1:
-            assert x.shape == (self.n, 1) or x.shape == (self.n,), 'x must be {0} dimensional, instead has shape {1}'.format(self.n, x.shape)
+        Args:
+            x: Current state.
+            u: Current input.
+            t: Time step.
 
-    def _check_u_shape(self, u):
-        '''
-        Verifies the shape of u
-        Usable if u is a float or an array type which defines a shape property (e.g. numpy and casadi arrays)
-        '''
-        if hasattr(u, 'shape') and self.m > 1:
-            assert u.shape == (self.m, 1) or u.shape == (self.m,), 'u must be {0} dimensional, instead has shape {1}'.format(self.m, u.shape)
+        Returns:
+            The output without measurement noise.
+        """
+        ...

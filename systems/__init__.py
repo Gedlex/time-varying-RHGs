@@ -1,11 +1,5 @@
-'''
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Copyright (C) 2024, Alexander Erdin (aerdin@ethz.ch), ETH Zurich
-%
-% This project is licensed under the MIT License.
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-'''
-
+from .dsm_system import DSMSystem
+from .gruene_system import GrueneSystem
 from .linear_system import LinearSystem
-from .nonlinear_system import NonlinearSystem
+
+__all__ = ["DSMSystem", "GrueneSystem", "LinearSystem"]

@@ -4,36 +4,34 @@
 
 ## Prerequisites
 
-- Conda
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ## Installation
 
-1. Download and instal [Conda](https://docs.anaconda.com/miniconda/miniconda-install/)
-2. Create a Conda environment
+1. Clone this repository or download the code as a ZIP archive and extract it to a folder of your choice.
+
+2. From the project root, set up the environment by running
 
     ```bash
-    conda env create --file environment.yml
-    conda activate time-varying-rhgs
+    uv sync
     ```
 
-3. To update the environment later execute
+    This creates a `.venv` folder and installs the pinned Python version, together with all dependencies.
 
-    ```bash
-    conda activate time-varying-rhgs
-    conda env update --file environment.yml --prune
-    ```
+## Running the Notebooks
 
-4. Clone this repository or download the code as a ZIP archive and extract it to a folder of your choice.
+The repository contains two notebooks:
 
-## Running Jupyter Notebooks
+- `empc_DSMPC.ipynb`: demand-side management MPC (DSMPC)
+- `empc_gruene.ipynb`: economic MPC without terminal ingredients (Grüne and Pirkelmann)
 
-Start a jupyter notebook server by running
+Start JupyterLab from the project root with
 
 ```bash
-    jupyter notebook 
+uv run jupyter lab
 ```
 
-This requires that you have installed all the packages from `environment.yml`.
+and open one of the notebooks from the file browser. In VS Code, open the notebook and select the `.venv` interpreter as the kernel.
 
 *Note: The notebooks cannot currently be run as-is because the original test data has been removed. The data will be replaced with new test data shortly. Thank you for your understanding.*
 
@@ -45,6 +43,6 @@ This project is licensed under the MIT License.
 
 For any questions or issues related to this code, please contact the author:
 
-- Alexander Erdin: [alex.erdin@tuhh.de](mailto:alex.erdin@tuhh.de)
+- Alex Erdin: [alex.erdin@tuhh.de](mailto:alex.erdin@tuhh.de)
 
 We appreciate any feedback, bug reports, or suggestions for improvements.
