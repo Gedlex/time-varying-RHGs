@@ -1,5 +1,7 @@
 # Time-Varying RHGs
 
+This repository holds the Python code for the paper *"Stability of Convex Time-Varying Receding-Horizon Potential Games"*.
+
 ![Project Image](figures/thumbnail.svg)
 
 ## Prerequisites
@@ -22,8 +24,8 @@
 
 The repository contains two notebooks:
 
-- `empc_DSMPC.ipynb`: demand-side management MPC (DSMPC)
-- `empc_gruene.ipynb`: economic MPC without terminal ingredients (Grüne and Pirkelmann)
+- [`empc_DSMPC.ipynb`](empc_DSMPC.ipynb): demand-side management MPC (DSMPC)
+- [`empc_gruene.ipynb`](empc_gruene.ipynb): economic MPC without terminal ingredients (Grüne and Pirkelmann)
 
 Start JupyterLab from the project root with
 
@@ -31,7 +33,8 @@ Start JupyterLab from the project root with
 uv run jupyter lab
 ```
 
-and open one of the notebooks from the file browser. In VS Code, open the notebook and select the `.venv` interpreter as the kernel.
+and open one of the notebooks from the file browser.\
+In VS Code, open the notebook and select the `.venv` interpreter as the kernel.
 
 ## License
 
