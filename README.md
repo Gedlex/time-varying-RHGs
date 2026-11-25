@@ -1,6 +1,6 @@
 # Time-Varying RHGs
 
-![Project Image](figures/figure_receding_horizon_games.svg)
+![Project Image](figures/thumbnail.svg)
 
 ## Prerequisites
 
@@ -32,8 +32,6 @@ uv run jupyter lab
 ```
 
 and open one of the notebooks from the file browser. In VS Code, open the notebook and select the `.venv` interpreter as the kernel.
-
-*Note: The notebooks cannot currently be run as-is because the original test data has been removed. The data will be replaced with new test data shortly. Thank you for your understanding.*
 
 ## License
 
