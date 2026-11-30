@@ -38,7 +38,8 @@ In VS Code, open the notebook and select the `.venv` interpreter as the kernel.
 
 ## License
 
-The code is licensed under the [MIT License](LICENSE). The [household data](params/household_data_60min_singleindex.csv) is from [Open Power System Data](https://data.open-power-system-data.org/household_data/2020-04-15/) and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see [`params/README.md`](params/README.md)).
+The code is licensed under the [MIT License](LICENSE).\
+The [household data](params/household_data_60min_singleindex.csv) is from [Open Power System Data](https://data.open-power-system-data.org/household_data/2020-04-15/) and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see [`params/README.md`](params/README.md)).
   
 ## Support and Contact
 
